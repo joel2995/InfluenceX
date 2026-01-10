@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* InfluenceX Dark Web3 Theme */
+:root {
+  /* Force dark mode only - Web3 aesthetic */
+  --background: #0a0b0d;
+  --foreground: #f5f5f7;
+
+  --card: #1b1c1f;
+  --card-foreground: #f5f5f7;
+
+  --popover: #1b1c1f;
+  --popover-foreground: #f5f5f7;
+
+  /* Primary - Neon Purple */
+  --primary: #6c5ce7;
+  --primary-foreground: #ffffff;
+
+  /* Secondary - Aqua Green */
+  --secondary: #00e6a8;
+  --secondary-foreground: #0a0b0d;
+
+  /* Accent - Neon Blue */
+  --accent: #4f9bff;
+  --accent-foreground: #ffffff;
+
+  --muted: #2a2b2f;
+  --muted-foreground: #a0a0a5;
+
+  --destructive: #ff4757;
+  --destructive-foreground: #ffffff;
+
+  --border: #2a2b2f;
+  --input: #2a2b2f;
+  --ring: #6c5ce7;
+
+  /* Chart colors */
+  --chart-1: #6c5ce7;
+  --chart-2: #00e6a8;
+  --chart-3: #4f9bff;
+  --chart-4: #ff6b6b;
+  --chart-5: #feca57;
+
+  --radius: 0.75rem;
+
+  /* Sidebar */
+  --sidebar: #0f1012;
+  --sidebar-foreground: #f5f5f7;
+  --sidebar-primary: #6c5ce7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1b1c1f;
+  --sidebar-accent-foreground: #f5f5f7;
+  --sidebar-border: #2a2b2f;
+  --sidebar-ring: #6c5ce7;
+}
+
+/* Dark class uses same values since it's dark-mode only */
+.dark {
+  --background: #0a0b0d;
+  --foreground: #f5f5f7;
+  --card: #1b1c1f;
+  --card-foreground: #f5f5f7;
+  --popover: #1b1c1f;
+  --popover-foreground: #f5f5f7;
+  --primary: #6c5ce7;
+  --primary-foreground: #ffffff;
+  --secondary: #00e6a8;
+  --secondary-foreground: #0a0b0d;
+  --accent: #4f9bff;
+  --accent-foreground: #ffffff;
+  --muted: #2a2b2f;
+  --muted-foreground: #a0a0a5;
+  --destructive: #ff4757;
+  --destructive-foreground: #ffffff;
+  --border: #2a2b2f;
+  --input: #2a2b2f;
+  --ring: #6c5ce7;
+  --chart-1: #6c5ce7;
+  --chart-2: #00e6a8;
+  --chart-3: #4f9bff;
+  --chart-4: #ff6b6b;
+  --chart-5: #feca57;
+  --sidebar: #0f1012;
+  --sidebar-foreground: #f5f5f7;
+  --sidebar-primary: #6c5ce7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1b1c1f;
+  --sidebar-accent-foreground: #f5f5f7;
+  --sidebar-border: #2a2b2f;
+  --sidebar-ring: #6c5ce7;
+}
+
+@theme inline {
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
+  --font-mono: "Space Mono", "Space Mono Fallback", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Font classes */
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Glassmorphism effects */
+.glass {
+  background: rgba(27, 28, 31, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-strong {
+  background: rgba(27, 28, 31, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Neon border effects */
+.neon-border {
+  border: 1px solid rgba(108, 92, 231, 0.2);
+  transition: all 0.3s ease;
+}
+
+.neon-border-hover:hover {
+  border-color: rgba(108, 92, 231, 0.5);
+  box-shadow: 0 0 20px rgba(108, 92, 231, 0.15);
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, #6c5ce7, #4f9bff, #00e6a8)
+    border-box;
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 30px rgba(108, 92, 231, 0.3);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 30px rgba(0, 230, 168, 0.3);
+}
+
+.glow-accent {
+  box-shadow: 0 0 30px rgba(79, 155, 255, 0.3);
+}
+
+/* Text gradient */
+.gradient-text {
+  background: linear-gradient(135deg, #6c5ce7 0%, #4f9bff 50%, #00e6a8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animations */
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Selection */
+::selection {
+  background: rgba(108, 92, 231, 0.3);
+  color: #ffffff;
+}
